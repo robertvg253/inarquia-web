@@ -1,0 +1,519 @@
+/* Variables de color para la marca Inarquia */
+:root {
+  --color-primary: #A45B4A; /* Naranja óxido principal */
+  --color-accent: #8B4513; /* Marrón oscuro para acentos */
+  --color-neutral-light: #F7F7F7; /* Fondo general */
+  --color-neutral-medium: #DDDDDD; /* Líneas y bordes */
+  --color-neutral-dark: #333333; /* Texto principal */
+  --color-text: #333333; /* Texto principal */
+  --color-text-light: #666666; /* Texto secundario */
+  --color-white: #FFFFFF; /* Fondo de tarjetas */
+  --color-shadow: rgba(0, 0, 0, 0.1); /* Sombras sutiles */
+  --border-radius: 5px; /* Border radius estándar */
+}
+
+/* Variables para Tailwind-like classes */
+.bg-brand-bg {
+  background-color: var(--color-neutral-light);
+}
+
+.text-brand-title {
+  color: var(--color-text);
+}
+
+.text-brand-text {
+  color: var(--color-text-light);
+}
+
+.bg-brand-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-brand-highlight {
+  background-color: var(--color-accent);
+}
+
+.text-brand-primary {
+  color: var(--color-primary);
+}
+
+.text-brand-highlight {
+  color: var(--color-accent);
+}
+
+/* Tipografías */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Reset y base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-neutral-light);
+}
+
+/* Layout principal de dos columnas */
+.viviendas-page {
+  min-height: 100vh;
+  background-color: var(--color-neutral-light);
+}
+
+/* Header */
+.page-header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-neutral-medium);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px var(--color-shadow);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-text {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.search-bar input {
+  background-color: var(--color-neutral-light);
+  border: 1px solid var(--color-neutral-medium);
+  border-radius: var(--border-radius);
+  padding: 0.5rem 1rem;
+  width: 200px;
+  font-size: 0.9rem;
+}
+
+.main-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.cta-button {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: var(--color-accent);
+}
+
+.user-icon {
+  font-size: 1.2rem;
+  color: var(--color-text);
+}
+
+.viviendas-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2rem;
+}
+
+/* Columna principal (80%) */
+.main-content {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* Títulos de sección */
+.section-titles {
+  margin-bottom: 2rem;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  font-weight: 400;
+  margin: 0 0 0.5rem 0;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  color: var(--color-text);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Columna de publicidad (20%) */
+.advertising-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ad-banner {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-neutral-medium);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  box-shadow: 0 2px 4px var(--color-shadow);
+  transition: transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ad-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--color-shadow);
+}
+
+/* Banner de Franquicia */
+.ad-banner.franquicia {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.ad-banner.franquicia .ad-content h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.ad-banner.franquicia .ad-footer {
+  background-color: var(--color-text);
+  color: var(--color-white);
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+/* Banner de Inernova */
+.ad-banner.inernova {
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+.ad-banner.inernova .ad-logo {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.ad-banner.inernova .energy-elements {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+/* Banner de Saint-Gobain */
+.ad-banner.saint-gobain {
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+.ad-banner.saint-gobain .ad-content h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.ad-banner.saint-gobain .ad-logo {
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Banner de Curso IA */
+.ad-banner.curso-ia {
+  background-color: var(--color-text);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.ad-banner.curso-ia .ad-content h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.ad-banner.curso-ia .robot-icon {
+  font-size: 2rem;
+}
+
+/* Barra de filtros horizontal */
+.filter-bar-container {
+  background-color: transparent;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-pill {
+  background-color: var(--color-neutral-light);
+  border: 1px solid var(--color-neutral-medium);
+  color: var(--color-text);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.filter-pill:hover {
+  background-color: var(--color-neutral-medium);
+}
+
+.filter-pill.active {
+  background-color: var(--color-neutral-medium);
+  border-color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Grid de viviendas */
+.viviendas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.vivienda-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-neutral-medium);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 4px var(--color-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vivienda-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.vivienda-image {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.vivienda-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  transition: transform 0.2s ease;
+}
+
+.vivienda-card:hover .vivienda-image img {
+  transform: scale(1.05);
+}
+
+.placeholder-image {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-neutral-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+  font-style: italic;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.vivienda-content {
+  padding: 1.5rem;
+}
+
+.vivienda-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.vivienda-address {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+
+.vivienda-description {
+  color: var(--color-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Controles de paginación */
+.pagination-container {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-neutral-medium);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pagination-button {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-neutral-medium);
+  color: var(--color-text);
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.pagination-button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .viviendas-main {
+    grid-template-columns: 1fr 250px;
+    gap: 1.5rem;
+  }
+  
+  .viviendas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .search-bar input {
+    width: 150px;
+  }
+  
+  .main-nav {
+    gap: 1rem;
+  }
+  
+  .viviendas-main {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .advertising-column {
+    display: none;
+  }
+
+  .viviendas-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .filter-pills {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 0 1rem;
+  }
+  
+  .search-bar {
+    display: none;
+  }
+  
+  .main-nav {
+    display: none;
+  }
+  
+  .viviendas-main {
+    padding: 0.5rem;
+  }
+
+  .viviendas-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .vivienda-content {
+    padding: 1rem;
+  }
+
+  .vivienda-title {
+    font-size: 1.1rem;
+  }
+}
